@@ -1,0 +1,38 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: payment-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecommerce?createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+kafka:
+  topics:
+    payment-success: payment-success
+    payment-failed: payment-failed
+
+razorpay:
+  key-id: rzp_test_SHCF9rEjdrTQAz
+  key-secret: vP3spCY3HaY0LT2vRJ2EvJIA
+  webhook-secret: YOUR_RAZORPAY_WEBHOOK_SECRET
+
+order:
+  service:
+    url: http://localhost:8081
